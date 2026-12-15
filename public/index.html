@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14324a">
+  <title>アドベントカレンダー 🗓️ クリスマスまで毎日ひとつ</title>
+  <meta name="description" content="12月1日から25日まで、毎日ひとつ扉をあけるアドベントカレンダー。クリスマスの豆知識と、今日のちいさなミッションが入っています。">
+  <meta property="og:title" content="アドベントカレンダー 🗓️ クリスマスまで毎日ひとつ">
+  <meta property="og:description" content="毎日ひとつ扉をあけて、クリスマスの豆知識と今日のミッションを。">
+  <meta property="og:image" content="/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <main class="app">
+    <header class="top">
+      <p class="kicker" id="kicker">ADVENT CALENDAR</p>
+      <h1>アドベントカレンダー</h1>
+      <p class="status" id="status"></p>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    </header>
+
+    <section class="house" aria-label="扉の一覧">
+      <div class="roof" aria-hidden="true"><span class="chimney"></span></div>
+      <div class="doors" id="doors"></div>
+      <div class="base" aria-hidden="true"></div>
+    </section>
+
+    <p class="hint">扉をタップしてあけよう。あけた扉は、もう一度タップすると中身を見られます。</p>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button type="button" class="close" id="close" aria-label="閉じる">×</button>
+      <p class="day" id="mDay"></p>
+      <div class="m-emoji" id="mEmoji"></div>
+      <h2 id="mTitle"></h2>
+      <p class="fact" id="mFact"></p>
+      <div class="mission">
+        <span>🌟 今日のちいさなミッション</span>
+        <p id="mMission"></p>
+      </div>
+      <button type="button" class="btn" id="share">📤 今日の扉をシェア</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
